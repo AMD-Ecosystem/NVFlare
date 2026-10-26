@@ -14,7 +14,7 @@
 #
 # Modifications Copyright (C) 2026 Advanced Micro Devices, Inc. All rights reserved.
 import subprocess
-from typing import List
+from typing import List, Optional
 
 _MIB = 1024 * 1024
 
@@ -98,7 +98,7 @@ def _rocm_csv_rows(lines: List[str]):
     return header, data
 
 
-def _rocm_mem_col(header: List[str], kw: str) -> int:
+def _rocm_mem_col(header: List[str], kw: str, required: bool = True) -> Optional[int]:
     """Finds the index of the VRAM ``total`` or ``used`` column, header-driven.
 
     Tolerates rocm-smi column-name/order drift across ROCm versions. The "total"
@@ -107,12 +107,17 @@ def _rocm_mem_col(header: List[str], kw: str) -> int:
     with the Used column if rocm-smi ever emits Used before Total. So for the
     total column we require "total" present AND "used" absent; the used column
     (only the Used column contains "used") needs no exclusion.
+
+    With ``required=False`` a missing column yields None instead of raising, for
+    callers that can proceed without it.
     """
     exclude = "used" if kw == "total" else None
     for idx, name in enumerate(header):
         low = name.lower()
         if "vram" in low and kw in low and (exclude is None or exclude not in low):
             return idx
+    if not required:
+        return None
     raise RuntimeError(f"rocm-smi VRAM '{kw}' column not found in header: {header}")
 
 
@@ -143,6 +148,16 @@ def _rocm_gpu_mem(unit="MiB", which: str = "total") -> List:
     rocm-smi VRAM is reported in BYTES per card; we convert to MiB to match the
     nvidia-smi MiB contract. rocm-smi has no native free query, so
     ``free = total - used``.
+
+    Not every device reports the Used column. On MI300A (APU, unified memory)
+    the header is just ``device,VRAM Total Memory (B)``. Requiring that column
+    unconditionally made ``get_host_gpu_memory_total()`` -- which does not need
+    it -- raise on such hosts, which in turn stopped GPUResourceManager, and
+    therefore the whole FL client, from starting. So the Used column is only
+    looked up when free memory is actually requested, and when it is missing we
+    report ``free == total`` rather than failing: rocm-smi is telling us it has
+    no usage figure for this device, and an optimistic answer keeps the
+    scheduler running where a hard error would take the client down.
     """
     if unit != "MiB":
         raise RuntimeError("rocm-smi enumeration only supports the MiB unit.")
@@ -151,15 +166,14 @@ def _rocm_gpu_mem(unit="MiB", which: str = "total") -> List:
     if not data:
         return []
     total_idx = _rocm_mem_col(header, "total")
-    used_idx = _rocm_mem_col(header, "used")
+    used_idx = None
+    if which != "total":
+        used_idx = _rocm_mem_col(header, "used", required=False)
     mem = []
     for cols in data:
         total_b = int(cols[total_idx])
-        used_b = int(cols[used_idx])
-        if which == "total":
-            mem.append(total_b // _MIB)
-        else:  # free = total - used
-            mem.append((total_b - used_b) // _MIB)
+        used_b = 0 if used_idx is None else int(cols[used_idx])
+        mem.append((total_b - used_b) // _MIB)
     return mem
 
 

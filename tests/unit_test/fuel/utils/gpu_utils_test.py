@@ -43,6 +43,18 @@ ROCM_MEMINFO_CSV_REORDERED = [
     "card1,1052266496,206141652992",
 ]
 
+# Captured from an MI300A node (APU, unified memory): rocm-smi reports no Used
+# column at all. Requiring it unconditionally used to make
+# get_host_gpu_memory_total() raise, which stopped GPUResourceManager -- and so
+# the whole FL client -- from starting on that hardware.
+ROCM_MEMINFO_CSV_NO_USED = [
+    "device,VRAM Total Memory (B)",
+    "card0,101114220544",
+]
+
+# 101114220544 B // (1024*1024) = 96430 MiB.
+EXPECTED_APU_TOTAL_MIB = [96430]
+
 # 206141652992 B // (1024*1024) = 196592 MiB (per card).
 EXPECTED_TOTAL_MIB = [196592, 196592]
 # free = (total - used) // MiB.
@@ -116,6 +128,21 @@ class TestRocmPath:
         # Column order is reversed (Used before Total): exclusive matching must
         # still resolve total=Total-column, used=Used-column so free is correct.
         assert gpu_utils.get_host_gpu_memory_free() == EXPECTED_FREE_MIB
+
+    @patch.object(gpu_utils, "has_nvidia_smi", return_value=False)
+    @patch.object(gpu_utils, "has_rocm_smi", return_value=True)
+    @patch.object(gpu_utils, "use_rocm_smi", return_value=ROCM_MEMINFO_CSV_NO_USED)
+    def test_total_works_without_used_column(self, mock_smi, mock_rocm, mock_nvidia):
+        # MI300A reports no Used column; total does not need it and must not raise.
+        assert gpu_utils.get_host_gpu_memory_total() == EXPECTED_APU_TOTAL_MIB
+
+    @patch.object(gpu_utils, "has_nvidia_smi", return_value=False)
+    @patch.object(gpu_utils, "has_rocm_smi", return_value=True)
+    @patch.object(gpu_utils, "use_rocm_smi", return_value=ROCM_MEMINFO_CSV_NO_USED)
+    def test_free_falls_back_to_total_without_used_column(self, mock_smi, mock_rocm, mock_nvidia):
+        # No usage figure available -> report free == total rather than failing,
+        # so the resource consumer keeps working instead of taking the job down.
+        assert gpu_utils.get_host_gpu_memory_free() == EXPECTED_APU_TOTAL_MIB
 
     @patch.object(gpu_utils, "has_nvidia_smi", return_value=False)
     @patch.object(gpu_utils, "has_rocm_smi", return_value=True)

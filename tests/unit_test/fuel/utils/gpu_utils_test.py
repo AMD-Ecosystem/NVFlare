@@ -174,3 +174,56 @@ class TestVendorPreference:
     def test_nvidia_preferred_when_both_present(self, mock_rocm_smi, mock_nvidia_smi, mock_has_rocm, mock_has_nvidia):
         assert gpu_utils.get_host_gpu_ids() == [0, 1]
         mock_rocm_smi.assert_not_called()
+
+
+class TestRocmSmiRealBody:
+    """Exercises the real has_rocm_smi()/use_rocm_smi() bodies instead of mocking them out.
+
+    Every other test class in this file mocks these two functions directly, so their
+    real implementations (the shutil.which probe and the subprocess.run wrapper) never
+    actually run under coverage.
+    """
+
+    @patch("shutil.which", return_value="/usr/bin/rocm-smi")
+    def test_has_rocm_smi_true(self, mock_which):
+        assert gpu_utils.has_rocm_smi() is True
+
+    @patch("shutil.which", return_value=None)
+    def test_has_rocm_smi_false(self, mock_which):
+        assert gpu_utils.has_rocm_smi() is False
+
+    @patch.object(gpu_utils, "has_rocm_smi", return_value=True)
+    @patch("subprocess.run")
+    def test_use_rocm_smi_success(self, mock_run, mock_has):
+        mock_run.return_value.returncode = 0
+        mock_run.return_value.stdout = "line1\nline2"
+        assert gpu_utils.use_rocm_smi(["--showid", "--csv"]) == ["line1", "line2"]
+
+    @patch.object(gpu_utils, "has_rocm_smi", return_value=True)
+    @patch("subprocess.run")
+    def test_use_rocm_smi_raises_on_nonzero_rc(self, mock_run, mock_has):
+        mock_run.return_value.returncode = 1
+        mock_run.return_value.stderr = "boom"
+        with pytest.raises(Exception):
+            gpu_utils.use_rocm_smi(["--showid"])
+
+    @patch.object(gpu_utils, "has_rocm_smi", return_value=False)
+    def test_use_rocm_smi_none_when_absent(self, mock_has):
+        assert gpu_utils.use_rocm_smi(["--showid"]) is None
+
+
+class TestInternalHelpersEdgeCases:
+    """Edge-case branches in the CSV/column helpers that the higher-level tests above never hit."""
+
+    def test_rocm_csv_rows_empty_lines(self):
+        assert gpu_utils._rocm_csv_rows([]) == (None, [])
+
+    def test_rocm_mem_col_missing_required_raises(self):
+        with pytest.raises(RuntimeError):
+            gpu_utils._rocm_mem_col(["device", "SomethingElse"], "total")
+
+    @patch.object(gpu_utils, "has_nvidia_smi", return_value=False)
+    @patch.object(gpu_utils, "has_rocm_smi", return_value=True)
+    @patch.object(gpu_utils, "use_rocm_smi", return_value=["device,VRAM Total Memory (B)"])
+    def test_rocm_gpu_mem_empty_when_no_card_rows(self, mock_smi, mock_rocm, mock_nvidia):
+        assert gpu_utils.get_host_gpu_memory_total() == []

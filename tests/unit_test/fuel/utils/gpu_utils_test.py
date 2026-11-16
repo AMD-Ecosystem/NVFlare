@@ -13,6 +13,7 @@
 # limitations under the License.
 #
 # Modifications Copyright (C) 2026 Advanced Micro Devices, Inc. All rights reserved.
+import json
 from unittest.mock import patch
 
 import pytest
@@ -314,6 +315,38 @@ class TestRocmSmiRealBody:
     @patch.object(gpu_utils, "has_rocm_smi", return_value=False)
     def test_use_rocm_smi_none_when_absent(self, mock_has):
         assert gpu_utils.use_rocm_smi(["--showid"]) is None
+
+
+class TestAmdSmiRealBody:
+    """Exercises the real has_amd_smi()/use_amd_smi() bodies instead of mocking them out.
+
+    TestAmdSmiPath above mocks use_amd_smi() directly for every case except rc==255
+    and rc>0, so the real has_amd_smi() shutil.which probe and use_amd_smi()'s
+    rc==0 JSON success/JSONDecodeError branches never actually ran under coverage.
+    """
+
+    @patch("shutil.which", return_value="/usr/bin/amd-smi")
+    def test_has_amd_smi_true(self, mock_which):
+        assert gpu_utils.has_amd_smi() is True
+
+    @patch("shutil.which", return_value=None)
+    def test_has_amd_smi_false(self, mock_which):
+        assert gpu_utils.has_amd_smi() is False
+
+    @patch.object(gpu_utils, "has_amd_smi", return_value=True)
+    @patch("subprocess.run")
+    def test_use_amd_smi_success_parses_json(self, mock_run, mock_has):
+        mock_run.return_value.returncode = 0
+        mock_run.return_value.stdout = json.dumps(AMDSMI_LIST_JSON)
+        assert gpu_utils.use_amd_smi(["list", "--json"]) == AMDSMI_LIST_JSON
+
+    @patch.object(gpu_utils, "has_amd_smi", return_value=True)
+    @patch("subprocess.run")
+    def test_use_amd_smi_raises_on_malformed_json(self, mock_run, mock_has):
+        mock_run.return_value.returncode = 0
+        mock_run.return_value.stdout = "not valid json"
+        with pytest.raises(Exception):
+            gpu_utils.use_amd_smi(["list", "--json"])
 
 
 class TestInternalHelpersEdgeCases:

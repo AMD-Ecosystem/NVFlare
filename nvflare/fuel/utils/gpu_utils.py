@@ -13,10 +13,14 @@
 # limitations under the License.
 #
 # Modifications Copyright (C) 2026 Advanced Micro Devices, Inc. All rights reserved.
+import json
+import logging
 import subprocess
 from typing import List, Optional
 
 _MIB = 1024 * 1024
+
+logger = logging.getLogger(__name__)
 
 
 def has_nvidia_smi() -> bool:
@@ -29,6 +33,12 @@ def has_rocm_smi() -> bool:
     from shutil import which
 
     return which("rocm-smi") is not None
+
+
+def has_amd_smi() -> bool:
+    from shutil import which
+
+    return which("amd-smi") is not None
 
 
 def use_nvidia_smi(query: str, report_format: str = "csv"):
@@ -63,6 +73,34 @@ def use_rocm_smi(args: List[str]):
             raise Exception(f"Failed to call rocm-smi with args {args}", result.stderr)
         return result.stdout.splitlines()
     return None
+
+
+def use_amd_smi(args: List[str]):
+    """Runs amd-smi with the given arguments and returns the parsed JSON output.
+
+    Returns None if amd-smi is not present. Confirmed in the actual Jenkins tester
+    image: amd-smi exits with rc==255 and no usable stdout when no GPU/driver is
+    visible to the process (e.g. no /dev/kfd or /dev/dri passthrough) -- that is
+    "no GPU here", not a tool failure, so it yields an empty result rather than
+    raising. Any other non-zero return code is a genuine failure and still raises,
+    the same way the nvidia-smi/rocm-smi wrappers do.
+    """
+    if not has_amd_smi():
+        return None
+    result = subprocess.run(
+        ["amd-smi", *args],
+        capture_output=True,
+        text=True,
+    )
+    rc = result.returncode
+    if rc == 255:
+        return []
+    if rc > 0:
+        raise Exception(f"Failed to call amd-smi with args {args}", result.stderr)
+    try:
+        return json.loads(result.stdout)
+    except json.JSONDecodeError as e:
+        raise Exception(f"Failed to parse amd-smi JSON output for args {args}", result.stdout) from e
 
 
 def _parse_gpu_mem(result: str = None, unit: str = "MiB") -> List:
@@ -177,32 +215,80 @@ def _rocm_gpu_mem(unit="MiB", which: str = "total") -> List:
     return mem
 
 
+def _amdsmi_gpu_ids() -> List:
+    """Enumerates AMD GPU indices via ``amd-smi list --json``.
+
+    Each entry's ``gpu`` field is already the plain integer index -- unlike the
+    rocm-smi path there is no ``cardN`` device-name prefix to strip.
+    """
+    data = use_amd_smi(["list", "--json"]) or []
+    return [int(entry["gpu"]) for entry in data]
+
+
+def _amdsmi_gpu_mem(which: str = "total") -> List:
+    """Enumerates per-card VRAM in MiB via ``amd-smi metric --json --mem-usage``.
+
+    amd-smi reports ``free_vram`` natively, so unlike the rocm-smi path there is
+    no total-minus-used arithmetic needed, and no unit conversion (captured live
+    on this machine: values are already in MiB-equivalent units).
+    """
+    key = "total_vram" if which == "total" else "free_vram"
+    result = use_amd_smi(["metric", "--json", "--mem-usage"]) or {}
+    gpu_data = result.get("gpu_data", []) if isinstance(result, dict) else []
+    return [int(entry["mem_usage"][key]["value"]) for entry in gpu_data]
+
+
+def _no_gpu_tool_found() -> List:
+    """Logs loudly when NO GPU-discovery tool is present at all.
+
+    Distinct from a probe tool running cleanly and reporting 0 GPUs: this branch
+    only runs when none of nvidia-smi/amd-smi/rocm-smi were found on PATH, which
+    used to silently degrade to an empty GPU list indistinguishable from "this
+    host genuinely has no GPU" -- making failures like a missing rocm-smi on a
+    GPU-equipped CI image confusing instead of a clear, actionable error.
+    """
+    logger.error(
+        "No GPU discovery tool found on PATH (checked nvidia-smi, amd-smi, rocm-smi); "
+        "reporting 0 GPUs. If GPUs are expected on this host, install/expose one of "
+        "these tools."
+    )
+    return []
+
+
 def get_host_gpu_memory_total(unit="MiB") -> List:
     if has_nvidia_smi():
         result = use_nvidia_smi("memory.total")
         return _parse_gpu_mem(result, unit)
+    if has_amd_smi():
+        return _amdsmi_gpu_mem(which="total")
     if has_rocm_smi():
         return _rocm_gpu_mem(unit, which="total")
-    return []
+    return _no_gpu_tool_found()
 
 
 def get_host_gpu_memory_free(unit="MiB") -> List:
     if has_nvidia_smi():
         result = use_nvidia_smi("memory.free")
         return _parse_gpu_mem(result, unit)
+    if has_amd_smi():
+        return _amdsmi_gpu_mem(which="free")
     if has_rocm_smi():
         return _rocm_gpu_mem(unit, which="free")
-    return []
+    return _no_gpu_tool_found()
 
 
 def get_host_gpu_ids() -> List:
     """Gets GPU IDs.
 
     Note:
-        Supports nvidia-smi (NVIDIA) and rocm-smi (AMD). When nvidia-smi is
-        present it is always preferred (behavior unchanged); rocm-smi is used
-        only when nvidia-smi is absent; when neither vendor tool is present an
-        empty list is returned (unchanged graceful fallback).
+        Supports nvidia-smi (NVIDIA), amd-smi (AMD, long-term supported path),
+        and rocm-smi (AMD, kept only as a fallback for older ROCm releases that
+        dropped amd-smi's predecessor -- ROCm 10.1.0 removed rocm-smi from
+        standard builds entirely). nvidia-smi is always preferred when present
+        (behavior unchanged); amd-smi is tried before rocm-smi since it is the
+        AMD-supported long-term tool; when none of the three are present on PATH
+        this is logged loudly and an empty list is returned (see
+        ``_no_gpu_tool_found``).
     """
     if has_nvidia_smi():
         result = use_nvidia_smi("index")
@@ -211,6 +297,8 @@ def get_host_gpu_ids() -> List:
             for i in result[1:]:
                 gpu_ids.append(int(i))
         return gpu_ids
+    if has_amd_smi():
+        return _amdsmi_gpu_ids()
     if has_rocm_smi():
         return _rocm_gpu_ids()
-    return []
+    return _no_gpu_tool_found()

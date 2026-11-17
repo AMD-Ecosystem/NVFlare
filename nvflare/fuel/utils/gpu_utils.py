@@ -259,10 +259,10 @@ def get_host_gpu_memory_total(unit="MiB") -> List:
     if has_nvidia_smi():
         result = use_nvidia_smi("memory.total")
         return _parse_gpu_mem(result, unit)
-    if has_amd_smi():
-        return _amdsmi_gpu_mem(which="total")
     if has_rocm_smi():
         return _rocm_gpu_mem(unit, which="total")
+    if has_amd_smi():
+        return _amdsmi_gpu_mem(which="total")
     return _no_gpu_tool_found()
 
 
@@ -270,10 +270,10 @@ def get_host_gpu_memory_free(unit="MiB") -> List:
     if has_nvidia_smi():
         result = use_nvidia_smi("memory.free")
         return _parse_gpu_mem(result, unit)
-    if has_amd_smi():
-        return _amdsmi_gpu_mem(which="free")
     if has_rocm_smi():
         return _rocm_gpu_mem(unit, which="free")
+    if has_amd_smi():
+        return _amdsmi_gpu_mem(which="free")
     return _no_gpu_tool_found()
 
 
@@ -281,14 +281,15 @@ def get_host_gpu_ids() -> List:
     """Gets GPU IDs.
 
     Note:
-        Supports nvidia-smi (NVIDIA), amd-smi (AMD, long-term supported path),
-        and rocm-smi (AMD, kept only as a fallback for older ROCm releases that
-        dropped amd-smi's predecessor -- ROCm 10.1.0 removed rocm-smi from
-        standard builds entirely). nvidia-smi is always preferred when present
-        (behavior unchanged); amd-smi is tried before rocm-smi since it is the
-        AMD-supported long-term tool; when none of the three are present on PATH
-        this is logged loudly and an empty list is returned (see
-        ``_no_gpu_tool_found``).
+        Supports nvidia-smi (NVIDIA), rocm-smi (AMD, preferred -- a standalone
+        CLI with no in-process Python bindings), and amd-smi (AMD, kept as a
+        fallback). nvidia-smi is always preferred when present (behavior
+        unchanged); rocm-smi is tried before amd-smi because amd-smi's ctypes
+        bindings to libamd_smi.so can fail to resolve when invoked from a
+        process that already has ROCm/HIP shared libraries loaded (e.g. via
+        torch) -- rocm-smi has no such in-process library-loading path. When
+        none of the three are present on PATH this is logged loudly and an
+        empty list is returned (see ``_no_gpu_tool_found``).
     """
     if has_nvidia_smi():
         result = use_nvidia_smi("index")
@@ -297,8 +298,8 @@ def get_host_gpu_ids() -> List:
             for i in result[1:]:
                 gpu_ids.append(int(i))
         return gpu_ids
-    if has_amd_smi():
-        return _amdsmi_gpu_ids()
     if has_rocm_smi():
         return _rocm_gpu_ids()
+    if has_amd_smi():
+        return _amdsmi_gpu_ids()
     return _no_gpu_tool_found()

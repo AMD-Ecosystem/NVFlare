@@ -204,31 +204,35 @@ class TestRocmPath:
 
 
 class TestAmdSmiPath:
-    """When amd-smi is present (with or without rocm-smi) the amd-smi JSON path is used."""
+    """When amd-smi is present and rocm-smi is not, the amd-smi JSON path is used."""
 
     @patch.object(gpu_utils, "has_nvidia_smi", return_value=False)
+    @patch.object(gpu_utils, "has_rocm_smi", return_value=False)
     @patch.object(gpu_utils, "has_amd_smi", return_value=True)
     @patch.object(gpu_utils, "use_amd_smi", return_value=AMDSMI_LIST_JSON)
-    def test_get_host_gpu_ids_amdsmi(self, mock_use, mock_amd, mock_nvidia):
+    def test_get_host_gpu_ids_amdsmi(self, mock_use, mock_amd, mock_rocm, mock_nvidia):
         assert gpu_utils.get_host_gpu_ids() == [0, 1]
 
     @patch.object(gpu_utils, "has_nvidia_smi", return_value=False)
+    @patch.object(gpu_utils, "has_rocm_smi", return_value=False)
     @patch.object(gpu_utils, "has_amd_smi", return_value=True)
     @patch.object(gpu_utils, "use_amd_smi", return_value=AMDSMI_MEM_USAGE_JSON)
-    def test_get_host_gpu_memory_total_amdsmi(self, mock_use, mock_amd, mock_nvidia):
+    def test_get_host_gpu_memory_total_amdsmi(self, mock_use, mock_amd, mock_rocm, mock_nvidia):
         assert gpu_utils.get_host_gpu_memory_total() == [65520, 65520]
 
     @patch.object(gpu_utils, "has_nvidia_smi", return_value=False)
+    @patch.object(gpu_utils, "has_rocm_smi", return_value=False)
     @patch.object(gpu_utils, "has_amd_smi", return_value=True)
     @patch.object(gpu_utils, "use_amd_smi", return_value=AMDSMI_MEM_USAGE_JSON)
-    def test_get_host_gpu_memory_free_amdsmi_native(self, mock_use, mock_amd, mock_nvidia):
+    def test_get_host_gpu_memory_free_amdsmi_native(self, mock_use, mock_amd, mock_rocm, mock_nvidia):
         # amd-smi reports free_vram natively -- no total-minus-used arithmetic.
         assert gpu_utils.get_host_gpu_memory_free() == [65508, 45520]
 
     @patch.object(gpu_utils, "has_nvidia_smi", return_value=False)
+    @patch.object(gpu_utils, "has_rocm_smi", return_value=False)
     @patch.object(gpu_utils, "has_amd_smi", return_value=True)
     @patch.object(gpu_utils, "use_amd_smi", return_value=[])
-    def test_amdsmi_rc255_no_gpu_is_empty_not_error(self, mock_use, mock_amd, mock_nvidia):
+    def test_amdsmi_rc255_no_gpu_is_empty_not_error(self, mock_use, mock_amd, mock_rocm, mock_nvidia):
         # use_amd_smi already translates amd-smi's rc==255 "no GPU" exit into [];
         # the public entry points must pass that through, not raise.
         assert gpu_utils.get_host_gpu_ids() == []
@@ -254,7 +258,7 @@ class TestAmdSmiPath:
 
 
 class TestVendorPreference:
-    """nvidia-smi > amd-smi > rocm-smi when multiple tools are present."""
+    """nvidia-smi > rocm-smi > amd-smi when multiple tools are present."""
 
     @patch.object(gpu_utils, "has_nvidia_smi", return_value=True)
     @patch.object(gpu_utils, "has_amd_smi", return_value=True)
@@ -270,15 +274,18 @@ class TestVendorPreference:
     @patch.object(gpu_utils, "has_nvidia_smi", return_value=False)
     @patch.object(gpu_utils, "has_amd_smi", return_value=True)
     @patch.object(gpu_utils, "has_rocm_smi", return_value=True)
-    @patch.object(gpu_utils, "use_amd_smi", return_value=AMDSMI_LIST_JSON)
-    @patch.object(gpu_utils, "use_rocm_smi")
-    def test_amdsmi_preferred_over_rocm_smi_when_both_present(
-        self, mock_rocm_smi, mock_use_amd, mock_has_rocm, mock_has_amd, mock_has_nvidia
+    @patch.object(gpu_utils, "use_rocm_smi", return_value=ROCM_SHOWID_CSV)
+    @patch.object(gpu_utils, "use_amd_smi")
+    def test_rocmsmi_preferred_over_amd_smi_when_both_present(
+        self, mock_use_amd, mock_use_rocm, mock_has_rocm, mock_has_amd, mock_has_nvidia
     ):
-        # Tech-lead design: amd-smi is the long-term-supported tool and must be
-        # tried before rocm-smi, which is kept only as a fallback for older ROCm.
+        # rocm-smi is a standalone CLI with no in-process Python bindings, so it
+        # cannot hit the libamd_smi.so load failures amd-smi's ctypes bindings
+        # can when called from a process that already has ROCm/HIP libraries
+        # loaded (e.g. via torch) -- so it is tried first, with amd-smi kept as
+        # a fallback.
         assert gpu_utils.get_host_gpu_ids() == [0, 1]
-        mock_rocm_smi.assert_not_called()
+        mock_use_amd.assert_not_called()
 
 
 class TestRocmSmiRealBody:

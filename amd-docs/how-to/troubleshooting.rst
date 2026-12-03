@@ -25,7 +25,7 @@ GPU discovery
    or install the host ROCm tools.
 2. You are running the upstream PyPI wheel, which queries ``nvidia-smi`` only. Confirm with
    ``python3 -c "from nvflare.fuel.utils import gpu_utils as g; print(hasattr(g, 'has_rocm_smi'))"``.
-   ``False`` means the AMD discovery code is absent. See
+   A ``False`` means the AMD discovery code is absent. See
    :ref:`Building from source <nvflare-source-install>`.
 
 ----

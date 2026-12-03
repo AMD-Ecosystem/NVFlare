@@ -13,6 +13,11 @@ subtrees:
   entries:
   - file: install/installation
 
+- caption: How to
+  entries:
+  - file: how-to/running-nvflare
+  - file: how-to/troubleshooting
+
 - caption: Reference
   entries:
   - file: reference/support-limitations

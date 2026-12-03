@@ -11,17 +11,16 @@
 NVFlare on ROCm documentation
 **********************************
 
-NVFlare 2.8.1 on ROCm is a HIP-enabled port of `NVFlare upstream version 2.8.1 <https://TODO-nvflare-upstream-url>`_. It is compatible with upstream NVFlare without requiring any code changes.
+NVFlare on ROCm is a framework-transparent enablement of `NVIDIA FLARE™ <https://github.com/NVIDIA/NVFlare>`_ on
+`PyTorch for ROCm <https://pytorch.org/blog/pytorch-for-amd-rocm-platform-now-available-as-python-package/>`_:
+All GPU work is delegated to the ROCm-enabled PyTorch build with no new GPU kernels and no change to the public API.
+For the life-sciences domain it delivers GPU-accelerated, privacy-preserving multi-site medical AI
+(with MONAI integration) on ROCm, so users get the same results as upstream with AMD Instinct GPU
+throughput and no code changes.
 
-NVFlare on ROCm is built on top of `PyTorch for AMD ROCm <https://pytorch.org/blog/pytorch-for-amd-rocm-platform-now-available-as-python-package/>`_, enabling GPU acceleration with AMD Instinct™ GPUs.
+.. note::
 
-The NVFlare on ROCm key features include:
-
-- TODO: feature 1.
-
-- TODO: feature 2.
-
-- TODO: feature 3.
+  NVFlare on ROCm is in an early access state. Running production workloads is not recommended.
 
 The code is open and hosted at `<https://github.com/AMD-Ecosystem/nvflare>`_.
 
@@ -33,6 +32,11 @@ The documentation is structured as follows:
   .. grid-item-card:: Install
 
     * :doc:`install/installation`
+
+  .. grid-item-card:: How to
+
+    * :doc:`how-to/running-nvflare`
+    * :doc:`how-to/troubleshooting`
 
   .. grid-item-card:: Reference
 

@@ -35,18 +35,14 @@ The documentation is structured as follows:
 
   .. grid-item-card:: How to
 
-    * :doc:`how-to/running-nvflare`
-    * :doc:`how-to/troubleshooting`
+    * :doc:`Run NVFlare on ROCm </how-to/running-nvflare>`
+    * :doc:`Troubleshoot NVFlare </how-to/troubleshooting>`
 
   .. grid-item-card:: Reference
 
-    * :doc:`reference/support-limitations`
-    * `NVFlare upstream documentation <https://TODO-nvflare-upstream-docs>`_
+    * :doc:`Supported features and limitations <reference/supported-features-limitations>`
+    * `NVFlare upstream documentation <https://nvflare.readthedocs.io/en/main/>`_
 
-  .. grid-item-card:: Related content
-
-    * `NVFlare on ROCm blog <https://TODO-nvflare-blog>`_
-
-  .. grid-item-card:: About
+.. grid-item-card:: About
 
     * :doc:`license`

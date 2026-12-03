@@ -16,18 +16,16 @@ subtrees:
 - caption: How to
   entries:
   - file: how-to/running-nvflare
+    title: Run NVFlare on ROCm
   - file: how-to/troubleshooting
+    title: Troubleshoot NVFlare
 
 - caption: Reference
   entries:
-  - file: reference/support-limitations
-  - url: https://TODO-nvflare-upstream-docs
+  - file: reference/supported-features-limitations
+    title: Supported features and limitations
+  - url: https://nvflare.readthedocs.io/en/main/
     title: NVFlare upstream documentation
-
-- caption: Related content
-  entries:
-  - url: https://TODO-nvflare-blog
-    title: NVFlare on ROCm blog
 
 - caption: About
   entries:

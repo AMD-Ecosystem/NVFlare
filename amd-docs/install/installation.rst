@@ -33,17 +33,14 @@ System requirements
    :header-rows: 1
 
    * - ROCm version
-     - Ubuntu + Python version
+     - Ubuntu and Python version
      - AMD Instinct™ GPU
      - PyTorch for ROCm version
-     - NVFlare version
    * - 10.0.0
-     - | Ubuntu 24.04 + Python 3.12
-       |
-       | Ubuntu 26.04 + Python 3.14
-     - MI300X (gfx942); MI355X (gfx950)
-     - ROCm-enabled PyTorch (ships with ROCm)
-     - 2.8.1
+     - | Ubuntu 24.04 (Python 3.12) or 
+       | Ubuntu 26.04 (Python 3.14)
+     - MI300X or MI355X
+     - 2.13.0
 
 For the complete list of dependencies, see the ``setup.cfg`` file.
 

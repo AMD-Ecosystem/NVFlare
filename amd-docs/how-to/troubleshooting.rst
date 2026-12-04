@@ -106,7 +106,7 @@ Scheduler and deployment
 
 **Fix:** ``GPUResourceManager`` got an empty GPU list. Fix GPU discovery first. As a deliberate
 escape hatch, ``GPUResourceManager`` also accepts ``ignore_host=True``, which skips host
-validation — do not use it to paper over a missing ``rocm-smi``.
+validation. Do not use it to work around a missing ``rocm-smi``.
 
 ----
 
@@ -180,7 +180,7 @@ admin API:
 
 **Fix:** The server could not materialize initial weights. The model must be a named ``nn.Module``
 subclass with a no-argument constructor, defined in a module the job ships. A bare
-``nn.Sequential(...)`` instance will not work — wrap it in a class, as ``TinyNet`` does above.
+``nn.Sequential(...)`` instance will not work. Wrap it in a class, as ``TinyNet`` does above.
 
 ----
 

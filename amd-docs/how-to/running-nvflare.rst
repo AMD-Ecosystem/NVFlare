@@ -22,7 +22,7 @@ Validate NVFlare on the AMD GPU
 
 The installation checks prove that ``nvflare`` imports, that PyTorch reaches the GPU, and that
 NVFlare can enumerate it. They do not run a federation. This check does, and it needs no dataset
-download — useful on an air-gapped host, or to isolate a problem from the data pipeline.
+download, which makes it useful on an air-gapped host or to isolate a problem from the data pipeline.
 
 Save the two files below in the same directory. They run two simulated clients, both training on
 the AMD GPU, for three rounds of FedAvg on synthetic data.
@@ -197,7 +197,7 @@ The check passes when the per-site lines read ``cuda:0`` backed by an AMD Instin
    run; only the improvement is asserted.
 
    Client training runs on the GPU while FedAvg aggregation runs on the CPU in the server process.
-   That is stock NVFlare behavior, not a ROCm limitation.
+   This is standard NVFlare behavior, not a ROCm limitation.
 
 The same job also runs through the ``nvflare simulator`` CLI:
 
@@ -254,7 +254,7 @@ AMD GPU.
          python3 prepare_data.py --data_root /tmp/nvflare/data
 
       Keep the ``-L`` flag: that URL redirects and the server does not support range requests, so
-      a truncated download cannot be resumed — delete the partial file and start over.
+      a truncated download cannot be resumed; delete the partial file and start over.
 
       On an air-gapped host, use
       :ref:`Validate NVFlare on the AMD GPU <nvflare-validate-gpu>` instead — it exercises the
@@ -297,8 +297,8 @@ Validate POC mode
 =================
 
 POC mode is the first step up from the simulator: real provisioning with a root CA and per-site
-TLS certificates, a long-running server process, and one long-running process per client — the
-same architecture production uses, collapsed onto a single host.
+TLS certificates, a long-running server process, and one long-running process per client. It uses
+the same architecture as production, collapsed onto a single host.
 
 1. Make sure no CLI-managed POC deployment is running:
 
@@ -528,7 +528,7 @@ Validate across machines
 ========================
 
 This section repeats the production run with the server on one machine and each client on a
-machine of its own — three machines in total, each an MI300X node.
+machine of its own, using three machines in total, each an MI300X node.
 
 1. Provision a project whose server participant is the server's **FQDN**, not ``localhost``.
    That name is written into every client's ``fed_client.json`` as the connect address *and*
@@ -564,7 +564,7 @@ machine of its own — three machines in total, each an MI300X node.
       site=site-1 host=ctr-cx63-mi300x-12 round=2 trained on cuda:0 / AMD Instinct MI300X loss=0.0922 global_accuracy=0.9609
       site=site-2 host=ctr-cx71-mi300x-02 round=2 trained on cuda:0 / AMD Instinct MI300X loss=0.0995 global_accuracy=0.9492
 
-5. Enable ``GPUResourceManager`` on each client machine — each one edits *its own*
+5. Enable ``GPUResourceManager`` on each client machine. Each machine edits its own
    ``local/resources.json``:
 
    .. code-block:: bash
@@ -580,7 +580,7 @@ Validate multiple GPUs on one machine
 This section uses a node with two MI300X cards to exercise the multi-row parsing and per-client
 GPU assignment paths.
 
-If you are on a batch scheduler, request both GPUs explicitly:
+On a batch scheduler, request both GPUs explicitly:
 
 .. code-block:: bash
 
@@ -606,7 +606,7 @@ If you are on a batch scheduler, request both GPUs explicitly:
 
       env = SimEnv(num_clients=2, gpu_config="0,1", workspace_root="/tmp/nvflare/sim-multigpu")
 
-   Expected output — two different physical ids on one hostname:
+   Expected output showing two different physical IDs on one hostname:
 
    .. code-block:: none
 

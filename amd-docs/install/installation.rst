@@ -12,7 +12,7 @@ Installing NVFlare on ROCm
 *****************************
 
 NVFlare is a domain-agnostic federated learning framework. It orchestrates training, aggregation,
-and the federation protocol but performs no GPU compute of its own — all device work is delegated
+and the federation protocol but performs no GPU compute of its own; all device work is delegated
 to the ML framework of your choice. On AMD Instinct™ GPUs the GPU acceleration therefore comes
 from a ROCm-enabled ML framework such as PyTorch for ROCm, and model code, training loops, and
 the federation protocol are unchanged.
@@ -50,7 +50,7 @@ Preflight checks
 Both checks below need nothing installed and take seconds. Run them *before* the next section,
 which downloads roughly 12 GB.
 
-1. Check that an AMD GPU is present and that a ``rocm-smi`` is reachable:
+1. Check that an AMD GPU is present and that ``rocm-smi`` is reachable:
 
    .. code-block:: bash
 
@@ -68,7 +68,7 @@ which downloads roughly 12 GB.
    *something* provides it before you rely on GPU-aware scheduling — see
    :ref:`Confirm NVFlare discovers the AMD GPU <nvflare-confirm-gpu>`.
 
-2. Check the target filesystem has room:
+2. Check that the target filesystem has room:
 
    .. code-block:: bash
 
@@ -82,7 +82,7 @@ Setting up the environment
 ==========================
 
 The ROCm runtime that PyTorch uses is installed from Python wheels into the virtual environment,
-so the host does **not** need a system ROCm tree. A host that already has ``/opt/rocm`` is fine —
+so the host does **not** need a system ROCm tree. A host that already has ``/opt/rocm`` is fine;
 the steps below bind PyTorch to the wheel-installed SDK instead, and
 :ref:`Verify installation <nvflare-verify>` checks that this actually happened.
 
@@ -117,7 +117,7 @@ the steps below bind PyTorch to the wheel-installed SDK instead, and
       rocm-sdk init
 
    This downloads roughly 12 GB and took about 3 minutes on the validation host. ``pip`` prints
-   nothing at all while it resolves the dependency set, which can last a couple of minutes — that
+   nothing at all while it resolves the dependency set, which can last a couple of minutes; that
    silence is normal, not a hang.
 
    .. note::
@@ -174,7 +174,7 @@ the steps below bind PyTorch to the wheel-installed SDK instead, and
       export: the ``rocm-sdk-core`` wheel installs a ``rocm-smi`` console script into
       ``<venv>/bin``, so activating the venv is already enough. A system ``rocm-smi`` from a host
       ROCm install satisfies the requirement too. Whichever provides it, confirm it before relying
-      on GPU-aware scheduling — see :ref:`Confirm NVFlare discovers the AMD GPU <nvflare-confirm-gpu>`.
+      on GPU-aware scheduling. See :ref:`Confirm NVFlare discovers the AMD GPU <nvflare-confirm-gpu>`.
 
 5. Confirm the GPUs are visible to PyTorch before installing NVFlare.
 
@@ -195,7 +195,7 @@ Building from source
 ====================
 
 NVFlare is a pure Python package, so the source build compiles no device code and needs no ROCm
-toolchain — the ROCm dependency stays entirely in the ML framework. This is the recommended path
+toolchain; the ROCm dependency stays entirely in the ML framework. This is the recommended path
 on AMD hardware because the ``rocm-smi`` GPU discovery lives in the fork and is not in the
 published wheel.
 
@@ -227,16 +227,16 @@ published wheel.
    .. note::
 
       The built version string looks like ``0+untagged.3327.ge19c02c`` because the fork carries
-      no release tags for Versioneer to describe. It is cosmetic — the package contents are
-      unaffected — but it does mean ``nvflare --version`` cannot be used to infer the upstream
-      release the fork is based on. Use ``git log`` for that.
+      no release tags for Versioneer to describe. The package contents are unaffected, but
+      ``nvflare --version`` cannot be used to infer the upstream release the fork is based on.
+      Use ``git log`` for that.
 
    .. note::
 
       ``pip install -e .`` works too and is convenient while modifying NVFlare itself. Note that
       Python running with the repository root as the working directory imports the local
       ``nvflare/`` source tree regardless of what is installed, which is a common source of
-      confusion when verifying a wheel — run verification commands from another directory.
+      confusion when verifying a wheel. Run verification commands from another directory.
 
 3. Install optional dependencies based on the workload.
 
@@ -255,7 +255,7 @@ published wheel.
 
       Do not install the ``PT``, ``SKLEARN``, or ``app_opt`` extras before PyTorch for ROCm. The
       ``PT`` extra lists ``torch`` and ``torchvision`` without an index pin, so on a machine that
-      does not already have them pip resolves them from PyPI — on the validation host,
+      does not already have them pip resolves them from PyPI. On the validation host,
       ``pip install "nvflare[PT]"`` into a clean environment resolved ``torch 2.14.1`` plus
       ``nvidia-cublas``, ``nvidia-cudnn-cu13``, and the rest of the CUDA runtime, which will not
       see the AMD GPU. Installed *after* step 3 of
@@ -376,7 +376,7 @@ other than the NVFlare source tree.
 
       libamdhip64.so.7 => .../site-packages/_rocm_sdk_devel/lib/libamdhip64.so.7
 
-   A resolution to ``/opt/rocm*`` means the fallback has occurred — reinstall with the ``devel``
+   A resolution to ``/opt/rocm*`` means the fallback has occurred. Reinstall with the ``devel``
    extra from step 3 and re-source ``rocm-env.sh``.
 
    Note that ``torch.__version__`` reports the *SDK* version it was built against
@@ -404,7 +404,7 @@ exist and how much VRAM each has.
    print("VRAM total MiB:", g.get_host_gpu_memory_total())
    print("VRAM free MiB: ", g.get_host_gpu_memory_free())
 
-On the MI300X validation host:
+On an MI300X:
 
 .. code-block:: none
 

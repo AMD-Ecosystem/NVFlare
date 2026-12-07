@@ -188,7 +188,7 @@ The run takes roughly 35 seconds. Abridged output from an MI300X:
    Global model accuracy: 0.2324 -> 0.9082
    NVFlare on ROCm: OK
 
-The check passes when the per-site lines show ``cuda:0`` / ``AMD Instinct <model>`` and the script prints ``NVFlare on ROCm: OK``.
+The check passes when the per-site lines show ``cuda:0`` / ``AMD Instinct <model>`` **and** the script prints ``NVFlare on ROCm: OK``.
 
 .. note::
 

@@ -22,7 +22,7 @@ NVFlare 2.8.1 on AMD Instinct GPUs supports the full feature set of upstream NVF
    :widths: 50 50
 
    * - Feature
-     - Notes
+     - Behavior on ROCm
    * - Federated averaging (FedAvg)
      - Standard server aggregation; aggregation runs on CPU, same as upstream.
    * - FedProx, FedOpt, Scaffold, Ditto algorithms

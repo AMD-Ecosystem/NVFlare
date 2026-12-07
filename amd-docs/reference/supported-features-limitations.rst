@@ -23,7 +23,7 @@ NVFlare 2.8.1 on AMD Instinct GPUs supports the full feature set of upstream NVF
    * - Capability
      - Notes
    * - Federated averaging (FedAvg)
-     - Standard server aggregation; no changes required
+     - Standard server aggregation; aggregation runs on CPU, same as upstream.
    * - FedProx, FedOpt, Scaffold, Ditto algorithms
      - Identical to upstream; loss penalty and optimizer adjustments are CPU-side
    * - PyTorch model training

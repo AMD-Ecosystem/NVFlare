@@ -124,7 +124,7 @@ the steps below bind PyTorch to the wheel-installed SDK instead, and
 4. Create an environment file next to the venv and source it.
 
    NVFlare and PyTorch need several variables set in every shell that runs them. Keeping them in
-   one file avoids re-exporting them by hand:
+   one file avoids manually re-exporting them:
 
    .. code-block:: bash
 

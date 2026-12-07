@@ -603,7 +603,7 @@ On a batch scheduler, request both GPUs explicitly:
 
       env = SimEnv(num_clients=2, gpu_config="0,1", workspace_root="/tmp/nvflare/sim-multigpu")
 
-   Expected output showing two different physical IDs on one hostname:
+   Here is the expected output showing two different physical IDs on one hostname:
 
    .. code-block:: none
 

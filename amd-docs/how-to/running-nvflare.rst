@@ -273,7 +273,7 @@ AMD GPU.
       zero-argument quickstart behaves identically on every developer machine. A synthetic run that
       completes successfully tells you nothing about the GPU.
 
-4. Confirm that the clients really used the GPU.
+4. Confirm that the clients are really using the GPU.
 
    While the job is in flight, list the processes holding a GPU context:
 

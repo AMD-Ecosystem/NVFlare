@@ -10,6 +10,7 @@
 ************************************
 Supported features and limitations
 ************************************
+This page summarizes what works out of the box for NVFlare on AMD Instinct™ GPUs, and some limitations. 
 
 What is supported
 =================

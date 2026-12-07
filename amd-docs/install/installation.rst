@@ -412,7 +412,7 @@ wheel. See :ref:`Troubleshooting <nvflare-troubleshooting>`.
 
 .. note::
 
-   The AMD discovery path has unit tests in the fork. From the source tree:
+   The AMD GPU discovery path has unit tests in the AMD NVFlare fork. Run the tests from the clone of the source tree:
 
    .. code-block:: bash
 

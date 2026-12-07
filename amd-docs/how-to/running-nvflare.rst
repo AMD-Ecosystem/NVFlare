@@ -284,7 +284,7 @@ AMD GPU.
    Two ``python3`` entries with non-zero ``VRAM USED`` is the proof. A CPU fallback would leave
    ``gpuagent`` alone in the table.
 
-   The per-site logs also carry the training output:
+   Each per-site log also carries the training output, so you can also check there for a confirmation:
 
    .. code-block:: bash
 

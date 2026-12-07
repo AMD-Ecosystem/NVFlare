@@ -356,8 +356,8 @@ the same architecture as production, collapsed onto a single host.
 
    .. code-block:: none
 
-      site=site-1 host=bg-1w300-h3-2a round=2 trained on cuda:0 (physical gpu 0) / AMD Instinct MI355X loss=0.0923 global_accuracy=0.9727
-      site=site-2 host=bg-1w300-h3-2a round=2 trained on cuda:0 (physical gpu 0) / AMD Instinct MI355X loss=0.0984 global_accuracy=0.9629
+      site=site-1 host=smci355-ccs-aus-n15-21 round=2 trained on cuda:0 (physical gpu 0) / AMD Instinct MI355X loss=0.0938 global_accuracy=0.9746
+      site=site-2 host=smci355-ccs-aus-n15-21 round=2 trained on cuda:0 (physical gpu 0) / AMD Instinct MI355X loss=0.0943 global_accuracy=0.9688
 
 3. While the job runs, confirm the GPU is being used:
 
@@ -492,8 +492,8 @@ participants on one host.
 
    .. code-block:: none
 
-      site=site-1 host=bg-1w300-g1-3 round=2 trained on cuda:0 (physical gpu 0) / AMD Instinct MI355X loss=0.0917 global_accuracy=0.9707
-      site=site-2 host=bg-1w300-g1-3 round=2 trained on cuda:0 (physical gpu 0) / AMD Instinct MI355X loss=0.0950 global_accuracy=0.9707
+      site=site-1 host=smci355-ccs-aus-n15-21 round=2 trained on cuda:0 (physical gpu 0) / AMD Instinct MI355X loss=0.0868 global_accuracy=0.9688
+      site=site-2 host=smci355-ccs-aus-n15-21 round=2 trained on cuda:0 (physical gpu 0) / AMD Instinct MI355X loss=0.0929 global_accuracy=0.9668
 
 5. Enable ``GPUResourceManager`` per site. Copy and edit ``resources.json``:
 

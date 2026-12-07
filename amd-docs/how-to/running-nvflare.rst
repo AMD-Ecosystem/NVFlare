@@ -196,7 +196,7 @@ The check passes when the per-site lines show ``cuda:0`` / ``AMD Instinct <model
    run; only the improvement is asserted.
 
    Client training runs on the GPU while FedAvg aggregation runs on the CPU in the server process.
-   This is standard NVFlare behavior, not a ROCm limitation.
+   This is the standard NVFlare behavior, not an ROCm limitation.
 
 The same job also runs through the ``nvflare simulator`` CLI:
 

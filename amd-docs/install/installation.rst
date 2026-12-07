@@ -178,10 +178,7 @@ the steps below bind PyTorch to the wheel-installed SDK instead, and
 
    .. note::
 
-      PyTorch for ROCm exposes AMD GPUs through the ``cuda`` device namespace.
-      ``torch.cuda.is_available()`` returning ``True`` means PyTorch sees the AMD GPU through
-      HIP/ROCm; no code change is needed in NVFlare jobs, and ``torch.device("cuda")`` in client
-      training code is correct on AMD.
+      PyTorch for ROCm exposes AMD GPUs through the ``cuda`` device namespace. ``torch.cuda.is_available()`` returning ``True`` means PyTorch sees the AMD GPU through HIP/ROCm. No code change is needed in NVFlare jobs: ``torch.device("cuda")`` in client training code works unchanged on AMD hardware.
 
 .. _nvflare-source-install:
 

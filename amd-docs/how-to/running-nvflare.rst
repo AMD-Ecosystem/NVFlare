@@ -349,7 +349,7 @@ the same architecture as production, collapsed onto a single host.
       site=site-1 round=2 trained on cuda:0 / AMD Instinct MI300X loss=0.1033 global_accuracy=0.9590
       site=site-2 round=2 trained on cuda:0 / AMD Instinct MI300X loss=0.0992 global_accuracy=0.9590
 
-   On MI355X (gfx950):
+   On MI355X (gfx950), the output looks like this:
 
    .. code-block:: none
 

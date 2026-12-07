@@ -45,7 +45,7 @@ For the complete list of dependencies, see the ``setup.cfg`` file.
 Preflight checks
 ================
 
-These two checks require no installation and take only seconds to run. Complete them before Setting up the environment, which downloads roughly 12 GB.
+These two checks require no installation and take only seconds to run. Complete them before :ref:`Setting up the environment <nvflare-env-setup>`, which downloads roughly 12 GB.
 
 1. Check that an AMD GPU is present and that ``rocm-smi`` is reachable:
 

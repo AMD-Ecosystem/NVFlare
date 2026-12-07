@@ -204,6 +204,8 @@ The same job also runs through the ``nvflare simulator`` CLI:
    python3 verify_nvflare_rocm.py --export --export-dir ./fl_job
    nvflare simulator -w /tmp/nvflare/sim-cli -n 2 -t 2 --gpu 0 fl_job/verify-rocm
 
+The output should look similar to: 
+
 .. code-block:: none
 
    2026-10-15 01:05:56,711 - INFO - site=site-1 round=2 trained on cuda:0 / AMD Instinct MI300X loss=0.0973 global_accuracy=0.9746

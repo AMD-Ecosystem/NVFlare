@@ -61,7 +61,7 @@ Fix GPU discovery first (``rocm-smi --showid --csv``), then pass an ID from that
 
 **Issue:** A run succeeds but the GPU stays idle
 
-**Fix:** Two common causes:
+**Fix:** Two distinct causes, each fixed differently:
 
 - The job selected a CPU-only code path. ``examples/hello-world/hello-pt`` pins the CPU for its
   default synthetic dataset; pass ``--dataset cifar10``.

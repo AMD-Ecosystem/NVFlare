@@ -13,9 +13,7 @@ Installing NVFlare on ROCm
 
 NVFlare is a domain-agnostic federated learning framework. It orchestrates training, aggregation,
 and the federation protocol but performs no GPU compute of its own; all device work is delegated
-to the ML framework of your choice. On AMD Instinct™ GPUs the GPU acceleration therefore comes
-from a ROCm-enabled ML framework such as PyTorch for ROCm, and model code, training loops, and
-the federation protocol are unchanged.
+to the ML framework of your choice. On AMD Instinct™ GPUs, GPU acceleration comes from a ROCm-enabled ML framework such as PyTorch for ROCm, while the model code, training loops, and federation protocol remain unchanged.
 
 To install NVFlare on ROCm, you have the following options:
 

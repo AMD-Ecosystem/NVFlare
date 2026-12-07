@@ -192,8 +192,7 @@ The check passes when the per-site lines show ``cuda:0`` / ``AMD Instinct <model
 
 .. note::
 
-   The model is initialized without a fixed seed, so the exact accuracy values differ from run to
-   run; only the improvement is asserted.
+   The model is initialized without a fixed seed, so the exact before/after accuracy numbers differ from run to run; only the improvement is asserted.
 
    Client training runs on the GPU while FedAvg aggregation runs on the CPU in the server process.
    This is the standard NVFlare behavior, not an ROCm limitation.

@@ -44,6 +44,12 @@ NVFlare 2.8.1 on AMD Instinct GPUs supports the full feature set of upstream NVF
    * - MONAI integration
      - GPU-accelerated MONAI training jobs run unchanged on ROCm
 
+.. note::
+
+   These features work unchanged because NVFlare touches the GPU directly in only one place:
+   ``nvflare/fuel/utils/gpu_utils.py``, extended to discover AMD GPUs via ``rocm-smi`` and to set
+   ``CUDA_VISIBLE_DEVICES`` for client processes. NVFlare itself introduces zero new GPU kernels —
+   all GPU compute is handled by the ROCm-enabled PyTorch build.
 GPU surfaces
 ============
 

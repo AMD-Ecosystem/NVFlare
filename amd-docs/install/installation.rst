@@ -207,7 +207,7 @@ published wheel.
       pip install dist/nvflare-*.whl
 
    The wheel file is generated under the ``dist`` directory. The build takes about 20 seconds;
-   installing it and its dependencies takes about another 30.
+   installing it and its dependencies takes about another 30 seconds.
 
    .. note::
 

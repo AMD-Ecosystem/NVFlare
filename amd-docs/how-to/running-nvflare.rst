@@ -212,7 +212,7 @@ The output should look similar to:
 
 .. note::
 
-   Pass -t explicitly when you pass ``--gpu``. Without it, the simulator logs ``The number of threads is not provided. Set it to default: 1`` and runs the clients sequentially instead of in parallel. On the validation host, the job above took ~75 s running sequentially versus ~29 s with ``-t 2``.
+   Pass ``-t`` explicitly when you pass ``--gpu``. Without it, the simulator logs ``The number of threads is not provided. Set it to default: 1`` and runs the clients sequentially instead of in parallel. On the validation host, the job above took ~75 s running sequentially versus ~29 s with ``-t 2``.
 
 Run an end-to-end federated learning smoke test
 ================================================

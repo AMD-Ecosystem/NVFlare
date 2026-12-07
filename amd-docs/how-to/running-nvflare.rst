@@ -514,7 +514,7 @@ participants on one host.
 
    Repeat for ``site-2``, then restart both clients.
 
-6. Shut the deployment down:
+6. Shut down the deployment:
 
    .. code-block:: python
 

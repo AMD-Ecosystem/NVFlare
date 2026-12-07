@@ -46,19 +46,10 @@ NVFlare 2.8.1 on AMD Instinct GPUs supports the full feature set of upstream NVF
 
 .. note::
 
-   These features work unchanged because NVFlare touches the GPU directly in only one place:
+   NVFlare touches the GPU directly in only one place:
    ``nvflare/fuel/utils/gpu_utils.py``, extended to discover AMD GPUs via ``rocm-smi`` and to set
    ``CUDA_VISIBLE_DEVICES`` for client processes. NVFlare itself introduces zero new GPU kernels —
    all GPU compute is handled by the ROCm-enabled PyTorch build.
-GPU surfaces
-============
-
-NVFlare on ROCm introduces zero new GPU kernels. All GPU compute is handled by
-the ROCm-enabled PyTorch build that ships with ROCm. The only ROCm-specific
-additions in this repository are:
-
-- ``nvflare/fuel/utils/gpu_utils.py`` — extended to discover AMD GPUs via
-  ``rocm-smi`` and to set ``CUDA_VISIBLE_DEVICES`` for client processes.
 
 Not supported
 =================

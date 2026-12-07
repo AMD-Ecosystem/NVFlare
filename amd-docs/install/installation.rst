@@ -374,7 +374,7 @@ Confirm NVFlare discovers the AMD GPU
 ======================================
 
 The checks above confirm that *PyTorch* can reach the GPU. NVFlare's GPU discovery is a separate
-consumer: it runs the ``rocm-smi`` executable and parses its CSV output, which is how
+code path: it runs the ``rocm-smi`` executable and parses its CSV output, which is how
 ``nvflare simulator --gpu``, ``nvflare poc -gpu``, and ``GPUResourceManager`` learn which GPUs
 exist and how much VRAM each has.
 

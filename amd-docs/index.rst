@@ -43,6 +43,3 @@ The documentation is structured as follows:
     * :doc:`Supported features and limitations <reference/supported-features-limitations>`
     * `NVFlare upstream documentation <https://nvflare.readthedocs.io/en/main/>`_
 
-  .. grid-item-card:: About
-
-    * :doc:`license`

@@ -148,7 +148,7 @@ General
 
 **Issue:** A command appears to hang and prints nothing
 
-**Fix:** Python buffers stdout when it is not writing to a terminal. Re-run unbuffered:
+**Fix:** Python buffers stdout when it is not writing to a terminal. Rerun unbuffered:
 
 .. code-block:: bash
 

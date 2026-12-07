@@ -19,7 +19,7 @@ GPU discovery
 
 **Issue:** ``get_host_gpu_ids()`` returns ``[]`` on a host with AMD GPUs
 
-**Fix:** Two distinct causes:
+**Fix:** Two distinct causes, each fixed differently:
 
 1. ``rocm-smi`` is not on ``PATH``. Check with ``command -v rocm-smi``, then activate the venv
    or install the host ROCm tools.

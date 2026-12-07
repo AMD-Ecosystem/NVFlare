@@ -381,7 +381,7 @@ Validate production mode
 
 Production mode is what an actual deployment uses: participants are provisioned from a
 ``project.yml`` into separate startup kits, each distributed to its own machine, and every
-connection is mutually authenticated TLS against a project root CA. The steps below run all
+connection is mutually authenticated TLS against a project root CA. The following steps run all
 participants on one host.
 
 1. Write a ``project.yml``. The server's participant name must be a hostname the clients can

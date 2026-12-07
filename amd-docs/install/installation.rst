@@ -388,7 +388,7 @@ exist and how much VRAM each has. Run the following checks:
    print("VRAM total MiB:", g.get_host_gpu_memory_total())
    print("VRAM free MiB: ", g.get_host_gpu_memory_free())
 
-On an MI300X:
+On an MI300X, this prints:
 
 .. code-block:: none
 

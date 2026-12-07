@@ -253,7 +253,7 @@ published wheel.
 Installing using package manager
 =================================
 
-NVFlare publishes to PyPI, and AMD publishes a second wheel on top of it. Two package-manager options are available below: an AMD-published wheel with ROCm-aware GPU discovery (recommended), or the plain upstream PyPI wheel, which has none. For a build-from-source alternative, see :ref:Building from source <nvflare-source-install>.
+NVFlare publishes to PyPI, and AMD publishes a second wheel on top of it. Two package-manager options are available below: an AMD-published wheel with ROCm-aware GPU discovery (recommended), or the plain upstream PyPI wheel, which has none. For a build-from-source alternative, see :ref:`Building from source <nvflare-source-install>`.
 
 **Install from AMD PyPI (recommended)**
 

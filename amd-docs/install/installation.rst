@@ -276,7 +276,7 @@ This wheel includes the ROCm discovery fallback in ``nvflare/fuel/utils/gpu_util
 
 The upstream wheel has no AMD GPU discovery. ``nvflare/fuel/utils/gpu_utils.py`` on PyPI (checked
 against ``nvflare 2.8.1``) queries ``nvidia-smi`` only, so on an AMD host ``get_host_gpu_ids()``
-and ``get_host_gpu_memory_total()`` both return ``[]``. The consequences vary — some fail immediately with a clear error, others fail silently and surface only later:
+and ``get_host_gpu_memory_total()`` both return ``[]``. The consequences vary: some fail immediately with a clear error, others fail silently and surface only later:
 
 - ``GPUResourceManager``, used by POC mode and provisioned deployments, raises
   ``ValueError: num_of_gpus specified (1) exceeds available GPUs: 0.``

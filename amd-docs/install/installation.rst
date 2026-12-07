@@ -110,7 +110,7 @@ the steps below bind PyTorch to the wheel-installed SDK instead, and
 
       rocm-sdk init
 
-   This downloads roughly 12 GB and took about 3 minutes on the validation host. ``pip`` prints
+   This downloads roughly 12 GB and takes about 3 minutes on the validation host. ``pip`` prints
    nothing at all while it resolves the dependency set, which can last a couple of minutes; that
    silence is normal, not a hang.
 

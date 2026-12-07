@@ -11,7 +11,7 @@
 Troubleshooting NVFlare
 ***************************
 
-Each entry below describes a symptom followed by its fix. For issues where NVFlare cannot see
+Each of the following entries describes an issue and its fix. For issues where NVFlare cannot see
 the AMD GPU, start with the GPU discovery section.
 
 GPU discovery

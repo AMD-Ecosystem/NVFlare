@@ -11,7 +11,7 @@
 NVFlare on ROCm documentation
 **********************************
 
-NVFlare on ROCm is a framework-transparent enablement of `NVIDIA FLARE™ <https://github.com/NVIDIA/NVFlare>`_ on
+NVFlare on ROCm is a framework-transparent enablement of `NVFLARE <https://github.com/NVIDIA/NVFlare>`_ on
 `PyTorch for ROCm <https://pytorch.org/blog/pytorch-for-amd-rocm-platform-now-available-as-python-package/>`_:
 All GPU work is delegated to the ROCm-enabled PyTorch build with no new GPU kernels and no change to the public API.
 For the life-sciences domain it delivers GPU-accelerated, privacy-preserving multi-site medical AI

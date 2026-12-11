@@ -32,7 +32,7 @@ System requirements
 
    * - ROCm version
      - Ubuntu and Python version
-     - AMD Instinct™ GPU
+     - AMD Instinct GPU
      - PyTorch for ROCm version
    * - 10.0.0
      - | Ubuntu 24.04 (Python 3.12) or 

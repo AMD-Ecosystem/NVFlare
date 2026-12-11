@@ -55,7 +55,7 @@ These two checks require no installation. Complete them before :ref:`Setting up 
       card0,AMD Instinct MI300X,0x74a1,0x00,0x74a1,23018
 
    NVFlare enumerates AMD GPUs by running the ``rocm-smi`` *executable*, not through a Python
-   binding, so it must be resolvable on ``PATH`` at the time NVFlare runs. A host without a system-level ``rocm-smi`` is not blocked: step 3 of :ref:`Setting up the environment <nvflare-env-setup>` installs ``rocm-smi`` into the virtual environment as part of the ROCm SDK wheels. What matters is that ``rocm-smi`` is available from one source or the other before you rely on GPU-aware scheduling — see
+   binding, so it must be resolvable on ``PATH`` at the time NVFlare runs. A host without a system-level ``rocm-smi`` is not blocked: step 3 of :ref:`Setting up the environment <nvflare-env-setup>` installs ``rocm-smi`` into the virtual environment as part of the ROCm SDK wheels. What matters is that ``rocm-smi`` is available from one source or the other before you rely on GPU-aware scheduling: see
    :ref:`Confirm NVFlare discovers the AMD GPU <nvflare-confirm-gpu>`.
 
 2. Check that the target filesystem has room:
@@ -331,7 +331,7 @@ other than the NVFlare source tree.
 
    PyTorch must load its HIP runtime from the ``rocm`` wheels installed in step 3 of
    :ref:`Setting up the environment <nvflare-env-setup>`, not from a system ROCm tree. An
-   incomplete SDK install — most often omitting ``devel`` from the ``rocm[...]`` extras — leaves
+   incomplete SDK install—most often omitting ``devel`` from the ``rocm[...]`` extras—leaves
    PyTorch to fall back to whatever ``/opt/rocm`` the host happens to carry. The fallback installs
    cleanly, reports ``ROCm available: True``, lists the right architecture in
    ``torch.cuda.get_arch_list()``, and then fails on the *first kernel launch* with
@@ -388,7 +388,7 @@ On an MI300X, this prints:
    VRAM total MiB: [196592]
    VRAM free MiB:  [196308]
 
-Then confirm that ``GPUResourceManager`` — the scheduler component used by production and POC deployments — accepts the discovered GPUs:
+Then confirm that ``GPUResourceManager``—the scheduler component used by production and POC deployments—accepts the discovered GPUs:
 
 .. code-block:: bash
 

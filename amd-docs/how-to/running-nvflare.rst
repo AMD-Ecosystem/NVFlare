@@ -27,7 +27,7 @@ download, which makes it useful on an air-gapped host or to isolate a problem fr
 Save the two files below in the same directory. They run two simulated clients, both training on
 the AMD GPU, for three rounds of FedAvg on synthetic data.
 
-``verify_client_rocm.py`` — the client-side training script NVFlare ships to each site. Every
+``verify_client_rocm.py``: the client-side training script NVFlare ships to each site. Every
 later section reuses it unchanged:
 
 .. code-block:: python
@@ -113,7 +113,7 @@ later section reuses it unchanged:
    if __name__ == "__main__":
        main()
 
-``verify_nvflare_rocm.py`` — the job that builds the federation and checks the result:
+``verify_nvflare_rocm.py``: the job that builds the federation and checks the result:
 
 .. code-block:: python
 
@@ -254,7 +254,7 @@ AMD GPU.
       a truncated download cannot be resumed; delete the partial file and start over.
 
       On an air-gapped host, use
-      :ref:`Validate NVFlare on the AMD GPU <nvflare-validate-gpu>` instead — it exercises the
+      :ref:`Validate NVFlare on the AMD GPU <nvflare-validate-gpu>` instead: it exercises the
       same GPU path on synthetic data with no download.
 
 3. Run the job against CIFAR-10.

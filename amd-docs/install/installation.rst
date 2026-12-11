@@ -11,10 +11,6 @@
 Installing NVFlare on ROCm
 *****************************
 
-NVFlare is a domain-agnostic federated learning framework. It orchestrates training, aggregation,
-and the federation protocol but performs no GPU compute of its own; all device work is delegated
-to the ML framework of your choice. On AMD Instinct™ GPUs, GPU acceleration comes from a ROCm-enabled ML framework such as PyTorch for ROCm, while the model code, training loops, and federation protocol remain unchanged.
-
 To install NVFlare on ROCm, you have the following options:
 
 - :ref:`Build from source <nvflare-source-install>` (recommended)
@@ -45,7 +41,7 @@ For the complete list of dependencies, see the ``setup.cfg`` file.
 Preflight checks
 ================
 
-These two checks require no installation and take only seconds to run. Complete them before :ref:`Setting up the environment <nvflare-env-setup>`, which downloads roughly 12 GB.
+These two checks require no installation. Complete them before :ref:`Setting up the environment <nvflare-env-setup>`, which downloads roughly 12 GB.
 
 1. Check that an AMD GPU is present and that ``rocm-smi`` is reachable:
 
@@ -188,7 +184,7 @@ toolchain; the ROCm dependency stays entirely in the ML framework. This is the r
 on AMD hardware because the ``rocm-smi`` GPU discovery lives in the fork and is not in the
 published wheel.
 
-1. Clone the NVFlare on ROCm repository.
+1. Clone NVFlare on ROCm repository.
 
    .. code-block:: bash
 
@@ -223,7 +219,7 @@ published wheel.
         ``nvflare/`` source tree regardless of what is installed, which is a common source of
         confusion when verifying a wheel. Run verification commands from another directory.
 
-3. Install optional dependencies based on the workload.
+3. **Optional:** Install optional dependencies based on the workload.
 
    Name the built wheel, not ``nvflare``, so that pip resolves the extras against your source
    build instead of pulling the upstream package from PyPI over it:
@@ -240,7 +236,7 @@ published wheel.
 
       Do not install the ``PT``, ``SKLEARN``, or ``app_opt`` extras before PyTorch for ROCm. The
       ``PT`` extra lists ``torch`` and ``torchvision`` without an index pin, so on a machine that
-      does not already have them pip resolves them from PyPI. On the validation host, ``pip install "nvflare[PT]"`` into a clean environment resolved ``torch 2.14.1`` plus ``nvidia-cublas``, ``nvidia-cudnn-cu13``, and the rest of the CUDA runtime—none of which can see the AMD GPU. Installing the same extra after step 3 of :ref:`Setting up the environment <nvflare-env-setup>` instead resolves against the ROCm build already present, so it changes nothing.
+      does not already have them pip resolves them from PyPI. On the validation host, ``pip install "nvflare[PT]"`` into a clean environment resolved ``torch 2.14.1`` plus ``nvidia-cublas``, ``nvidia-cudnn-cu13``, and the rest of the CUDA runtime—none of which can see the AMD GPU. Installing the same extras after step 3 of :ref:`Setting up the environment <nvflare-env-setup>` instead resolves against the ROCm build already present, so it changes nothing.
 
 .. _nvflare-package-install:
 
@@ -402,7 +398,7 @@ Then confirm that ``GPUResourceManager`` — the scheduler component used by pro
    print('GPUResourceManager: OK')"
 
 An empty ``GPU ids`` list means ``rocm-smi`` is not on ``PATH`` or you are running the upstream
-wheel. See :ref:`Troubleshooting <nvflare-troubleshooting>`.
+wheel. See :ref:`Troubleshooting NVFlare <nvflare-troubleshooting>`.
 
 .. note::
 

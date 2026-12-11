@@ -17,7 +17,7 @@ the AMD GPU, start with the GPU discovery section.
 GPU discovery
 =============
 
-**Issue:** ``get_host_gpu_ids()`` returns ``[]`` on a host with AMD GPUs
+**Issue:** ``get_host_gpu_ids()`` returns ``[]`` on a host with AMD GPUs.
 
 **Fix:** Two distinct causes, each fixed differently:
 
@@ -59,7 +59,7 @@ Fix GPU discovery first (``rocm-smi --showid --csv``), then pass an ID from that
 
 ----
 
-**Issue:** A run succeeds but the GPU stays idle
+**Issue:** A run succeeds but the GPU stays idle.
 
 **Fix:** Two distinct causes, each fixed differently:
 
@@ -71,7 +71,7 @@ Fix GPU discovery first (``rocm-smi --showid --csv``), then pass an ID from that
 
 ----
 
-**Issue:** First kernel launch fails with ``hipErrorInvalidImage``
+**Issue:** First kernel launch fails with ``hipErrorInvalidImage``.
 
 **Fix:** Two causes, and they need opposite responses:
 
@@ -110,7 +110,7 @@ validation. Do not use it to work around a missing ``rocm-smi``.
 
 ----
 
-**Issue:** A production job stays ``SUBMITTED`` and never starts
+**Issue:** A production job stays ``SUBMITTED`` and never starts.
 
 **Fix:** Check the scheduler's verdict:
 
@@ -123,7 +123,7 @@ declares a ``resource_spec`` while the sites still carry the default ``num_of_gp
 
 ----
 
-**Issue:** A remote client never appears in the server's client list
+**Issue:** A remote client never appears in the server's client list.
 
 **Fix:** Work through the three layers from the client machine:
 
@@ -135,7 +135,7 @@ declares a ``resource_spec`` while the sites still carry the default ``num_of_gp
 
 ----
 
-**Issue:** Two machines running clients from a shared filesystem interfere with each other
+**Issue:** Two machines running clients from a shared filesystem interfere with each other.
 
 **Fix:** Point each client's runtime workspace at node-local disk:
 
@@ -146,7 +146,7 @@ declares a ``resource_spec`` while the sites still carry the default ``num_of_gp
 General
 =======
 
-**Issue:** A command appears to hang and prints nothing
+**Issue:** A command appears to hang and prints nothing.
 
 **Fix:** Python buffers stdout when it is not writing to a terminal. Rerun unbuffered:
 
@@ -164,7 +164,7 @@ the per-site log, not always echoed to the terminal:
 
 ----
 
-**Issue:** ``stop_fl.sh`` appears to do nothing
+**Issue:** ``stop_fl.sh`` appears to do nothing.
 
 **Fix:** It is interactive and blocks on a ``read`` prompt when run from a script. Prefer the
 admin API:
@@ -184,7 +184,7 @@ subclass with a no-argument constructor, defined in a module the job ships. A ba
 
 ----
 
-**Issue:** A fix in the source tree does not take effect
+**Issue:** A fix in the source tree does not take effect.
 
 **Fix:** Check which copy of NVFlare is running:
 

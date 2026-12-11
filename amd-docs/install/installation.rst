@@ -246,7 +246,7 @@ published wheel.
 
       Do not install the ``PT``, ``SKLEARN``, or ``app_opt`` extras before PyTorch for ROCm. The
       ``PT`` extra lists ``torch`` and ``torchvision`` without an index pin, so on a machine that
-      does not already have them pip resolves them from PyPI.On the validation host, ``pip install "nvflare[PT]"`` into a clean environment resolved ``torch 2.14.1`` plus ``nvidia-cublas``, ``nvidia-cudnn-cu13``, and the rest of the CUDA runtime—none of which can see the AMD GPU. Installing the same extra after step 3 of :ref:`Setting up the environment <nvflare-env-setup>` instead resolves against the ROCm build already present, so it changes nothing.
+      does not already have them pip resolves them from PyPI. On the validation host, ``pip install "nvflare[PT]"`` into a clean environment resolved ``torch 2.14.1`` plus ``nvidia-cublas``, ``nvidia-cudnn-cu13``, and the rest of the CUDA runtime—none of which can see the AMD GPU. Installing the same extra after step 3 of :ref:`Setting up the environment <nvflare-env-setup>` instead resolves against the ROCm build already present, so it changes nothing.
 
 .. _nvflare-package-install:
 

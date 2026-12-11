@@ -151,24 +151,22 @@ the steps below bind PyTorch to the wheel-installed SDK instead, and
 
    .. note::
 
-      For MI300X, set ``AMDGPU_TARGETS=gfx942``. For MI355X, set ``AMDGPU_TARGETS=gfx950``.
-      Confirm the value against your own card with
-      ``python -c "import torch; print(torch.cuda.get_device_properties(0).gcnArchName)"``
-      rather than inferring it from the marketing name. Set ``OMP_NUM_THREADS=1`` to suppress
-      OpenMP warnings during setup.
+      - For MI300X, set ``AMDGPU_TARGETS=gfx942``. For MI355X, set ``AMDGPU_TARGETS=gfx950``.
+        Confirm the value against your own card with
+        ``python -c "import torch; print(torch.cuda.get_device_properties(0).gcnArchName)"``
+        rather than inferring it from the marketing name. Set ``OMP_NUM_THREADS=1`` to suppress
+        OpenMP warnings during setup.
 
-   .. note::
+      - ``ROCM_PATH`` must be the *devel* root that ``rocm-sdk path --root`` prints
+        (``.../site-packages/_rocm_sdk_devel``), not ``_rocm_sdk_core``. Both roots exist in the
+        venv; only the devel root carries the headers, the unversioned library symlinks, and the
+        full ``bin/`` the ROCm tools expect.
 
-      ``ROCM_PATH`` must be the *devel* root that ``rocm-sdk path --root`` prints
-      (``.../site-packages/_rocm_sdk_devel``), not ``_rocm_sdk_core``. Both roots exist in the
-      venv; only the devel root carries the headers, the unversioned library symlinks, and the
-      full ``bin/`` the ROCm tools expect.
-
-      NVFlare's GPU discovery needs a ``rocm-smi`` on ``PATH``, but it does not depend on this
-      export: the ``rocm-sdk-core`` wheel installs a ``rocm-smi`` console script into
-      ``<venv>/bin``, so activating the venv is already enough. A system ``rocm-smi`` from a host
-      ROCm install satisfies the requirement too. Whichever provides it, confirm it before relying
-      on GPU-aware scheduling. See :ref:`Confirm NVFlare discovers the AMD GPU <nvflare-confirm-gpu>`.
+        NVFlare's GPU discovery needs a ``rocm-smi`` on ``PATH``, but it does not depend on this
+        export: the ``rocm-sdk-core`` wheel installs a ``rocm-smi`` console script into
+        ``<venv>/bin``, so activating the venv is already enough. A system ``rocm-smi`` from a host
+        ROCm install satisfies the requirement too. Whichever provides it, confirm it before relying
+        on GPU-aware scheduling. See :ref:`Confirm NVFlare discovers the AMD GPU <nvflare-confirm-gpu>`.
 
 5. Confirm the GPUs are visible to PyTorch before installing NVFlare.
 
@@ -211,23 +209,19 @@ published wheel.
 
    .. note::
 
-      ``NVFL_RELEASE=1`` selects the package name ``nvflare``. Without it, ``setup.py`` builds
-      the same code under the name ``nvflare-nightly``, which installs alongside rather than over
-      an existing ``nvflare``.
+      - ``NVFL_RELEASE=1`` selects the package name ``nvflare``. Without it, ``setup.py`` builds
+        the same code under the name ``nvflare-nightly``, which installs alongside rather than over
+        an existing ``nvflare``.
 
-   .. note::
+      - The built version string looks like ``0+untagged.3327.ge19c02c`` because the fork carries
+        no release tags for Versioneer to describe. The package contents are unaffected, but
+        ``nvflare --version`` cannot be used to infer the upstream release the fork is based on.
+        Use ``git log`` for that.
 
-      The built version string looks like ``0+untagged.3327.ge19c02c`` because the fork carries
-      no release tags for Versioneer to describe. The package contents are unaffected, but
-      ``nvflare --version`` cannot be used to infer the upstream release the fork is based on.
-      Use ``git log`` for that.
-
-   .. note::
-
-      ``pip install -e .`` works too and is convenient while modifying NVFlare itself. Note that
-      Python running with the repository root as the working directory imports the local
-      ``nvflare/`` source tree regardless of what is installed, which is a common source of
-      confusion when verifying a wheel. Run verification commands from another directory.
+      - ``pip install -e .`` works too and is convenient while modifying NVFlare itself. Note that
+        Python running with the repository root as the working directory imports the local
+        ``nvflare/`` source tree regardless of what is installed, which is a common source of
+        confusion when verifying a wheel. Run verification commands from another directory.
 
 3. Install optional dependencies based on the workload.
 
@@ -412,19 +406,17 @@ wheel. See :ref:`Troubleshooting <nvflare-troubleshooting>`.
 
 .. note::
 
-   The AMD NVFlare fork includes unit tests for AMD GPU discovery. Run these tests from the cloned source repository:
+   - The AMD NVFlare fork includes unit tests for AMD GPU discovery. Run these tests from the cloned source repository:
 
-   .. code-block:: bash
+     .. code-block:: bash
 
-      pip install pytest
-      python3 -m pytest tests/unit_test/fuel/utils/gpu_utils_test.py -q
+        pip install pytest
+        python3 -m pytest tests/unit_test/fuel/utils/gpu_utils_test.py -q
 
-   .. code-block:: none
+     .. code-block:: none
 
-      34 passed in 0.45s
+        34 passed in 0.45s
 
-.. note::
-
-   To validate that NVFlare actually runs a federation on the AMD GPU, see
-   :doc:`/how-to/running-nvflare`. To troubleshoot installation or GPU discovery issues, see
-   :doc:`/how-to/troubleshooting`.
+   - To validate that NVFlare actually runs a federation on the AMD GPU, see
+     :doc:`/how-to/running-nvflare`. To troubleshoot installation or GPU discovery issues, see
+     :doc:`/how-to/troubleshooting`.

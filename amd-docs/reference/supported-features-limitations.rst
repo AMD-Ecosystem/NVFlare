@@ -12,8 +12,8 @@ Supported features and limitations
 ************************************
 This page summarizes what works out of the box for NVFlare for ROCm on AMD Instinct™ GPUs, and some limitations. 
 
-What is supported
-=================
+Supported features
+==================
 
 NVFlare 2.8.1 on AMD Instinct GPUs supports the full feature set of upstream NVFlare 2.8.x, including:
 

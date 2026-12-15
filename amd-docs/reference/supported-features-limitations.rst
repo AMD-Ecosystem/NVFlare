@@ -54,4 +54,5 @@ NVFlare 2.8.1 on AMD Instinct GPUs supports the full feature set of upstream NVF
 Not supported
 =================
 
-NVIDIA-signed container images are not supported. They require rebuilding on a ROCm base image.
+Prebuilt container images bundle a GPU vendor's software stack at build time and are not portable across vendors. 
+To run on AMD Instinct GPUs, rebuild the image using a ROCm base image. They require rebuilding on a ROCm base image.

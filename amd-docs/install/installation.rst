@@ -55,7 +55,7 @@ These two checks require no installation. Complete them before :ref:`Setting up 
       card0,AMD Instinct MI300X,0x74a1,0x00,0x74a1,23018
 
    NVFlare enumerates AMD GPUs by running the ``rocm-smi`` *executable*, not through a Python
-   binding, so it must be resolvable on ``PATH`` at the time NVFlare runs. A host without a system-level ``rocm-smi`` is not blocked: step 3 of :ref:`Setting up the environment <nvflare-env-setup>` installs ``rocm-smi`` into the virtual environment as part of the ROCm SDK wheels. What matters is that ``rocm-smi`` is available from one source or the other before you rely on GPU-aware scheduling: see
+   binding, so it must be resolvable on ``PATH`` at the time NVFlare runs. A host without a system-level ``rocm-smi`` is not blocked: step 3 of :ref:`Setting up the environment <nvflare-env-setup>` installs ``rocm-smi`` into the virtual environment as part of the ROCm SDK wheels. What matters is that ``rocm-smi`` (or ``amd-smi``) is available from one source or the other before you rely on GPU-aware scheduling: see
    :ref:`Confirm NVFlare discovers the AMD GPU <nvflare-confirm-gpu>`.
 
 2. Check that the target filesystem has room:
@@ -160,7 +160,7 @@ the steps below bind PyTorch to the wheel-installed SDK instead, and
 
         NVFlare's GPU discovery needs a ``rocm-smi`` on ``PATH``, but it does not depend on this
         export: the ``rocm-sdk-core`` wheel installs a ``rocm-smi`` console script into
-        ``<venv>/bin``, so activating the venv is already enough. A system ``rocm-smi`` from a host
+        ``<venv>/bin``, so activating the venv is already enough. A system ``rocm-smi`` or ``amd-smi`` from a host
         ROCm install satisfies the requirement too. Whichever provides it, confirm it before relying
         on GPU-aware scheduling. See :ref:`Confirm NVFlare discovers the AMD GPU <nvflare-confirm-gpu>`.
 
@@ -188,7 +188,7 @@ published wheel.
 
    .. code-block:: bash
 
-      git clone --branch amd-integration git@github.com:AMD-Ecosystem/nvflare.git
+      git clone --branch rocm-enablement https://github.com/AMD-Ecosystem/nvflare.git
       cd nvflare
 
 2. Install build dependencies and build a wheel.
@@ -365,7 +365,7 @@ Confirm NVFlare discovers the AMD GPU
 
 The checks above confirm that *PyTorch* can reach the GPU. NVFlare's GPU discovery is a separate
 code path: it runs the ``rocm-smi`` executable and parses its CSV output, which is how
-``nvflare simulator --gpu``, ``nvflare poc -gpu``, and ``GPUResourceManager`` learn which GPUs
+``nvflare simulator --gpu``, ``nvflare poc start -gpu``, and ``GPUResourceManager`` learn which GPUs
 exist and how much VRAM each has. Run the following checks:
 
 .. code-block:: python
@@ -397,7 +397,7 @@ Then confirm that ``GPUResourceManager``—the scheduler component used by distr
    GPUResourceManager(num_of_gpus=1, mem_per_gpu_in_GiB=16)
    print('GPUResourceManager: OK')"
 
-An empty ``GPU ids`` list means ``rocm-smi`` is not on ``PATH`` or you are running the upstream
+An empty ``GPU ids`` list means ``rocm-smi`` (or ``amd-smi``) is not on ``PATH`` or you are running the upstream
 wheel. See :ref:`Troubleshooting NVFlare <nvflare-troubleshooting>`.
 
 .. note::

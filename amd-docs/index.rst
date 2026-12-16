@@ -11,15 +11,15 @@
 NVFlare on ROCm documentation
 **********************************
 
+.. important::
+
+  NVFlare on ROCm is in an early access state. Running production workloads with the component is not recommended.
+
 NVFlare on ROCm is a framework-transparent enablement of `NVFLARE <https://github.com/NVIDIA/NVFlare>`_ on
 `PyTorch for ROCm <https://pytorch.org/blog/pytorch-for-amd-rocm-platform-now-available-as-python-package/>`_:
 All GPU work is delegated to the ROCm-enabled PyTorch build with no new GPU kernels and no change to the public API.
 For the life-sciences domain it delivers GPU-accelerated, privacy-preserving multi-site medical AI
 (with MONAI integration) on ROCm, so users can run NVFlare on AMD Instinct™ GPUs without code changes.
-
-.. note::
-
-  NVFlare on ROCm is in an early access state. Running production workloads is not recommended.
 
 The code is open and hosted at `<https://github.com/AMD-Ecosystem/nvflare>`_.
 

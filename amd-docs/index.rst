@@ -42,3 +42,8 @@ The documentation is structured as follows:
     * :doc:`Supported features and limitations <reference/supported-features-limitations>`
     * `NVFlare upstream documentation <https://nvflare.readthedocs.io/en/main/>`_
 
+To contribute to NVFlare on ROCm, refer to
+`Contributing to NVFlare on ROCm <https://github.com/AMD-Ecosystem/nvflare/blob/amd-develop/CONTRIBUTING.md>`_.
+
+You can find licensing information on the
+:doc:`Licensing <license>` page.

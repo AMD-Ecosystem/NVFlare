@@ -388,7 +388,7 @@ On an MI300X, this prints:
    VRAM total MiB: [196592]
    VRAM free MiB:  [196308]
 
-Then confirm that ``GPUResourceManager``—the scheduler component used by distributed and POC deployments—accepts the discovered GPUs:
+Then confirm that ``GPUResourceManager``—the scheduler component used by production-mode and POC deployments—accepts the discovered GPUs:
 
 .. code-block:: bash
 

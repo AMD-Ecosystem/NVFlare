@@ -55,4 +55,4 @@ Limitation
 ==========
 
 Prebuilt container images bundle a GPU vendor's software stack at build time and are not portable across vendors. 
-To run on AMD Instinct GPUs, rebuild the image using a ROCm base image. They require rebuilding on a ROCm base image.
+To run on AMD Instinct GPUs, rebuild the image using a ROCm base image.

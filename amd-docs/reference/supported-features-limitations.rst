@@ -51,8 +51,8 @@ NVFlare 2.8.1 on AMD Instinct GPUs supports the full feature set of upstream NVF
    ``CUDA_VISIBLE_DEVICES`` for client processes. NVFlare itself introduces zero new GPU kernels:
    all GPU compute is handled by the ROCm-enabled PyTorch build.
 
-Not supported
-=================
+Limitation
+==========
 
 Prebuilt container images bundle a GPU vendor's software stack at build time and are not portable across vendors. 
 To run on AMD Instinct GPUs, rebuild the image using a ROCm base image. They require rebuilding on a ROCm base image.

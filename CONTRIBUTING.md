@@ -3,7 +3,7 @@ General process
 
 1. Fork <https://github.com/AMD-Ecosystem/nvflare> and follow the guidelines in the [upstream CONTRIBUTING file](https://github.com/NVIDIA/NVFlare/blob/main/CONTRIBUTING.md).
 2. Make your changes on a topic branch.
-3. Validate on at least one suuported AMD Instinct™ GPU (see below), then open a PR.
+3. Validate on at least one supported AMD Instinct™ GPU (see below), then open a PR.
 
 AMD ROCm requirements for a contribution
 ----------------------------------------
@@ -16,5 +16,7 @@ Running tests
 -------------
 
 ```bash
-pytest gpu_utils_test + app_common/resource_managers + resource_consumers (venv, pip install -e .)
+pytest tests/unit_test/fuel/utils/gpu_utils_test.py \
+      tests/unit_test/app_common/resource_managers \
+      tests/unit_test/app_common/resource_consumers
 ```

@@ -180,9 +180,10 @@ Building from source
 ====================
 
 NVFlare is a pure Python package, so the source build compiles no device code and needs no ROCm
-toolchain; the ROCm dependency stays entirely in the ML framework. This is the recommended path
-on AMD hardware because the ``rocm-smi`` GPU discovery lives in the fork and is not in the
-published wheel.
+toolchain; the ROCm dependency stays entirely in the ML framework. Build from source when you
+need to modify the fork itself. For a plain install, the AMD-published wheel described under
+:ref:`Installing using package manager <nvflare-package-install>` carries the same ``rocm-smi``
+GPU discovery and is the recommended path.
 
 1. Clone NVFlare on ROCm repository.
 
@@ -247,11 +248,31 @@ NVFlare publishes to PyPI, and AMD publishes a second wheel on top of it. Two pa
 
 **Install from AMD PyPI (recommended)**
 
+The AMD index serves the ``nvflare`` wheel but not its dependencies, so install the dependency
+closure from upstream PyPI at the matching version first, then install the AMD wheel over it:
+
 .. code-block:: bash
 
-   pip install --no-deps nvflare \
+   pip install nvflare==2.8.1
+
+   pip install --no-deps --force-reinstall nvflare \
        --index-url https://stable.repo.amd.com/rocm/whl-next/ \
        --extra-index-url=https://pypi.amd.com/rocm-10.0.0/simple/
+
+.. note::
+
+   Both steps are required, and neither shortcut works:
+
+   - ``--no-deps`` alone leaves NVFlare unimportable. ``nvflare --version`` then exits 1 with
+     ``ModuleNotFoundError: No module named 'msgpack'``.
+   - Dropping ``--no-deps`` fails to resolve, because neither AMD index serves the dependencies
+     (``Could not find a version that satisfies the requirement cryptography>=45.0.0``).
+   - Adding ``https://pypi.org/simple`` as a third index is not a fix either. Upstream publishes
+     newer NVFlare releases than this one, so pip would resolve ``nvflare`` itself from upstream
+     and silently drop the AMD build along with its GPU discovery.
+
+   Pinning step 1 and passing ``--no-deps --force-reinstall`` in step 2 keeps the AMD wheel in
+   place while its dependencies come from upstream.
 
 This wheel includes the ROCm discovery fallback in ``nvflare/fuel/utils/gpu_utils.py``, so
 ``get_host_gpu_ids()`` and ``get_host_gpu_memory_total()`` correctly enumerate AMD GPUs via
@@ -294,6 +315,15 @@ other than the NVFlare source tree.
 .. code-block:: bash
 
    nvflare --version
+
+Installed from AMD PyPI, this reports the release version:
+
+.. code-block:: none
+
+   NVFlare version is 2.8.1
+
+A source build reports an untagged Versioneer string instead, because the ``rocm-enablement``
+branch carries no release tag for Versioneer to describe:
 
 .. code-block:: none
 

@@ -188,7 +188,7 @@ published wheel.
 
    .. code-block:: bash
 
-      git clone --branch rocm-enablement https://github.com/AMD-Ecosystem/nvflare.git
+      git clone --branch amd-develop https://github.com/AMD-Ecosystem/nvflare.git
       cd nvflare
 
 2. Install build dependencies and build a wheel.

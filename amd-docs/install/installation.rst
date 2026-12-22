@@ -261,14 +261,14 @@ closure from upstream PyPI at the matching version first, then install the AMD w
 
 .. note::
 
-   Both steps are required, and neither shortcut works:
+   Both steps are required:
 
    - ``--no-deps`` alone leaves NVFlare unimportable. ``nvflare --version`` then exits 1 with
      ``ModuleNotFoundError: No module named 'msgpack'``.
    - Dropping ``--no-deps`` fails to resolve, because neither AMD index serves the dependencies
      (``Could not find a version that satisfies the requirement cryptography>=45.0.0``).
    - Adding ``https://pypi.org/simple`` as a third index is not a fix either. Upstream publishes
-     newer NVFlare releases than this one, so pip would resolve ``nvflare`` itself from upstream
+     newer NVFlare releases than this one, so `pip` would resolve ``nvflare`` itself from upstream
      and silently drop the AMD build along with its GPU discovery.
 
    Pinning step 1 and passing ``--no-deps --force-reinstall`` in step 2 keeps the AMD wheel in
@@ -322,12 +322,15 @@ Installed from AMD PyPI, this reports the release version:
 
    NVFlare version is 2.8.1
 
-A source build reports an untagged Versioneer string instead, because the ``rocm-enablement``
-branch carries no release tag for Versioneer to describe:
+A source build reports a PEP 440 local version rather than the bare release
+version: ``amd-develop`` sits a few commits past the ``2.8.1`` tag, so
+Versioneer appends the distance and commit hash.
 
-.. code-block:: none
+.. code-block:: text
 
-   NVFlare version is 0+untagged.3327.ge19c02c
+   NVFlare version is 2.8.1+6.gfae61ddc
+
+The suffix tracks the branch tip and will differ from the value shown here.
 
 .. code-block:: python
 

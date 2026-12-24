@@ -34,7 +34,7 @@ System requirements
      - | Ubuntu 24.04 (Python 3.12) or 
        | Ubuntu 26.04 (Python 3.14)
      - MI300X or MI355X
-     - 2.13.0
+     - 2.14.0
 
 For the complete list of dependencies, see the ``setup.cfg`` file.
 
@@ -354,7 +354,7 @@ The suffix tracks the branch tip and will differ from the value shown here.
 .. code-block:: none
 
    NVFlare package: /home/<user>/nvflare-rocm-venv/lib/python3.12/site-packages/nvflare/__init__.py
-   PyTorch version: 2.13.0+rocm10.0.0
+   PyTorch version: 2.14.0+rocm10.0.0
    ROCm available: True
    GPU available: True
    GPU: AMD Instinct MI300X
@@ -387,7 +387,7 @@ The suffix tracks the branch tip and will differ from the value shown here.
    extra from step 3 and re-source ``rocm-env.sh``.
 
    Note that ``torch.__version__`` reports the *SDK* version it was built against
-   (``2.13.0+rocm10.0.0``) while ``torch.version.hip`` reports the HIP runtime version
+   (``2.14.0+rocm10.0.0``) while ``torch.version.hip`` reports the HIP runtime version
    (``7.15.26333``). The two are numbered independently; a difference between them is not a
    mismatch and is not worth acting on.
 
